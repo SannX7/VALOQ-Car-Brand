@@ -1,0 +1,16 @@
+# Blueprint Render.com — "New > Blueprint" lalu pilih repo ini.
+services:
+  - type: web
+    name: valoq-mini-project
+    runtime: docker
+    plan: free
+    healthCheckPath: /up
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_URL
+        sync: false        # isi dengan URL Render kamu, mis. https://valoq-mini-project.onrender.com
+      - key: APP_KEY
+        sync: false        # hasil: php artisan key:generate --show
